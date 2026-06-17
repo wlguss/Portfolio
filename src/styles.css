@@ -59,6 +59,11 @@ summary {
   font: inherit;
 }
 
+button {
+  border: 0;
+  color: inherit;
+}
+
 .app-shell {
   overflow: hidden;
 }
@@ -99,9 +104,13 @@ summary {
 
 .brand {
   gap: 10px;
+  border: 0;
+  color: var(--text);
+  background: transparent;
   font-size: 0.92rem;
   font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .brand-mark {
@@ -117,15 +126,19 @@ summary {
   gap: 4px;
 }
 
-.desktop-nav a {
+.desktop-nav button {
   padding: 9px 12px;
+  border: 0;
   border-radius: 999px;
   color: rgba(238, 245, 255, 0.76);
+  background: transparent;
   font-size: 0.82rem;
+  cursor: pointer;
   transition: background 180ms ease, color 180ms ease;
 }
 
-.desktop-nav a:hover {
+.desktop-nav button:hover,
+.desktop-nav button.is-active {
   color: white;
   background: rgba(255, 255, 255, 0.1);
 }
@@ -162,14 +175,19 @@ summary {
   box-shadow: var(--shadow);
 }
 
-.mobile-nav a {
+.mobile-nav button {
   display: block;
+  width: 100%;
   padding: 11px 12px;
+  border: 0;
   border-radius: 6px;
   color: var(--muted);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 
-.mobile-nav a:hover {
+.mobile-nav button:hover {
   background: rgba(255, 255, 255, 0.08);
   color: white;
 }
@@ -187,6 +205,45 @@ summary {
   gap: clamp(28px, 5vw, 72px);
   padding-top: 104px;
   padding-bottom: 56px;
+}
+
+.page-main {
+  min-height: calc(100vh - 120px);
+}
+
+.page-section {
+  animation: page-fade 520ms ease both;
+}
+
+.page-hero {
+  padding-top: 138px;
+  padding-bottom: 54px;
+  animation: page-fade 520ms ease both;
+}
+
+.page-hero h1 {
+  max-width: 980px;
+  margin-bottom: 18px;
+  font-size: clamp(3rem, 7vw, 6.8rem);
+}
+
+.page-hero p:last-child {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow {
@@ -255,8 +312,10 @@ h3 {
   justify-content: center;
   min-height: 48px;
   padding: 0 20px;
+  border: 0;
   border-radius: 999px;
   font-weight: 800;
+  cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
@@ -666,6 +725,155 @@ h3 {
   background: rgba(255, 255, 255, 0.1);
 }
 
+.editor-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 96px;
+}
+
+.editor-panel {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(14, 31, 58, 0.86), rgba(6, 17, 34, 0.82));
+  box-shadow: 0 20px 58px rgba(0, 0, 0, 0.22);
+}
+
+.editor-panel:first-child {
+  grid-column: 1 / -1;
+}
+
+.editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.editor-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 2.4vw, 2.4rem);
+}
+
+.editor-heading svg {
+  color: var(--cyan);
+  flex: 0 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.field span {
+  color: #d8e8ff;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  outline: none;
+  color: var(--text);
+  background: rgba(1, 8, 19, 0.48);
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field input {
+  min-height: 46px;
+  padding: 0 14px;
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+  padding: 13px 14px;
+  line-height: 1.55;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(98, 217, 255, 0.52);
+  box-shadow: 0 0 0 3px rgba(98, 217, 255, 0.1);
+}
+
+.field small {
+  color: var(--dim);
+}
+
+.editor-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(135deg, var(--blue), #57cdf8);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.editor-action.danger {
+  background: linear-gradient(135deg, #c33b4c, #ff8a5b);
+}
+
+.editable-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.editable-list div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.editable-list span {
+  overflow: hidden;
+  color: #dce7f6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editable-list button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffd4d4;
+  background: rgba(255, 92, 92, 0.1);
+  cursor: pointer;
+}
+
+.editor-danger p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 .site-footer {
   justify-content: space-between;
   width: min(1120px, calc(100% - 40px));
@@ -745,6 +953,10 @@ h3 {
   .metrics-strip {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 680px) {
@@ -775,8 +987,13 @@ h3 {
   .project-grid,
   .architecture-map,
   .credential-grid,
-  .about-grid {
+  .about-grid,
+  .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .page-hero {
+    padding-top: 112px;
   }
 
   .metrics-strip {
